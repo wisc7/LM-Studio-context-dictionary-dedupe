@@ -1,3 +1,18 @@
+Intercepts your chat and tool history before inference, drops superseded duplicate blocks, and applies lossless [REF:n] dictionary compression—without modifying your saved chat on disk.
+Quick Setup:
+1. In your projects folder, scaffold the plugin base:
+lms clone lmstudio/remote-lmstudio context-deduper
+2. Overwrite the 3 plugin files (manifest.json, src/index.ts, and src/generator.ts).
+3. Install it into LM Studio:
+lms dev -i -y (press Ctrl + C once installed)
+4. Keep your base LLM loaded in LM Studio, then select local/context-deduper under Your Generators in the chat dropdown.
+
+Pre requisits:
+1. LM Studio (with plugin/SDK support) installed and running.
+2. LM Studio CLI (lms) enabled in their terminal PATH (installed from LM Studio's Developer tab -> Install CLI if lms isn't recognized yet).
+3. Node.js (v20+ LTS recommended) installed so lms dev -i -y can install @lmstudio/sdk and run the Node plugin worker.
+
+instructions:
 LM Studio Context Dictionary Deduper
 
 An LM Studio generator plugin (@lmstudio/sdk) that reduces prompt bloat in long, tool-heavy sessions using lossless dictionary interning ([REF:n]) and superseded block detection—without altering your visible chat history on disk.
