@@ -1,18 +1,35 @@
-Intercepts your chat and tool history before inference, drops superseded duplicate blocks, and applies lossless [REF:n] dictionary compression—without modifying your saved chat on disk.
-Quick Setup:
-1. In your projects folder, scaffold the plugin base:
-lms clone lmstudio/remote-lmstudio context-deduper
-2. Overwrite the 3 plugin files (manifest.json, src/index.ts, and src/generator.ts).
-3. Install it into LM Studio:
-lms dev -i -y (press Ctrl + C once installed)
-4. Keep your base LLM loaded in LM Studio, then select local/context-deduper under Your Generators in the chat dropdown.
 
-Pre requisits:
-1. LM Studio (with plugin/SDK support) installed and running.
-2. LM Studio CLI (lms) enabled in their terminal PATH (installed from LM Studio's Developer tab -> Install CLI if lms isn't recognized yet).
-3. Node.js (v20+ LTS recommended) installed so lms dev -i -y can install @lmstudio/sdk and run the Node plugin worker.
 
-instructions:
+LM Studio Context Deduper
+
+A lightweight LM Studio plugin that shrinks bloated chat history (context) before it hits your GPU. It swaps repeated lines or quotes for short [REF:n] tags (i.e., dictionary compression), while leaving your visible chat history untouched.
+Intercepts your "chat and tool history" before inference, uses lossless [REF:n] dictionary compression—without modifying your saved chat on disk.
+
+Quick Setup
+
+• LM Studio installed and open
+• LM Studio CLI (lms) enabled (in LM Studio, open the Developer tab on the left and click Install CLI if you haven't already)
+• Node.js (v20 or newer)
+
+3-Step Install
+
+1. Download or clone this repo into a folder on your PC (click Code -> Download ZIP and unzip it, or run git clone https://github.com/wisc7/LM-Studio-context-dictionary-dedupe.git).
+2. Open a terminal inside that folder and run:bash
+lms dev -i -y
+Use code with caution.
+Once it says Successfully installed local/context-deduper, press Ctrl + C to close it.
+3. Turn it on in LM Studio:
+	• Load your normal LLM at the top of LM Studio.
+	• In your chat's Model dropdown, pick local/context-deduper (under Your Generators).
+
+Settings & Tips
+Open the right-hand Settings sidebar in your chat to tweak how it behaves:
+• Enable Context Deduplication: Flip it ON or OFF anytime mid-chat.
+• Superseded Block Overlap Threshold: How similar an older chunk of text has to be to get dropped when a newer copy is loaded (default 0.65).
+• Min Paragraph Length: Shortest line length that gets turned into a [REF:n] tag (default 45 characters).
+
+
+instructions - AI more details:
 LM Studio Context Dictionary Deduper
 
 An LM Studio generator plugin (@lmstudio/sdk) that reduces prompt bloat in long, tool-heavy sessions using lossless dictionary interning ([REF:n]) and superseded block detection—without altering your visible chat history on disk.
